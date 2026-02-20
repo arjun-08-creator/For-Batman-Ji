@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦇 Classified Bro-Code | Prem's Bat-Cave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&family=Comic+Neue:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bat-black: #0a0a0a;
+            --bat-dark: #1a1a2e;
+            --bat-grey: #2d2d44;
+            --bat-yellow: #ffd700;
+            --bat-yellow-dim: #b8960f;
+            --bat-accent: #ffeb3b;
+            --bat-blue: #1e90ff;
+            --bat-red: #ff4444;
+            --comic-bg: #16213e;
+            --text-light: #e0e0e0;
+            --text-muted: #888;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bat-black);
+            color: var(--text-light);
+            font-family: 'Comic Neue', cursive;
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd700' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z'/%3E%3C/svg%3E"), auto;
+        }
+
+        /* ===== PAGE SYSTEM ===== */
+        .page {
+            min-height: 100vh;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: pageSlideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes pageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== PARTICLE BACKGROUND ===== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--bat-yellow);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) scale(1);
+            }
+        }
+
+        /* ===== COMIC DOTS OVERLAY ===== */
+        .comic-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== PAGE 1: BAT-CAVE ENTRANCE ===== */
+        #page1 {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0d0d1a 100%);
+        }
+
+        .cave-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Stalactite shapes */
+        .stalactite {
+            position: absolute;
+            top: -5px;
+            background: linear-gradient(180deg, #111 0%, transparent 100%);
+            clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+        }
+
+        /* Bat Signal */
+        .bat-signal-container {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 30px;
+        }
+
+        .bat-signal-glow {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.25) 0%, rgba(255, 215, 0, 0.08) 40%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: signalPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .bat-signal-glow::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+            animation: signalPulseOuter 3s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes signalPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        @keyframes signalPulseOuter {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.15); opacity: 0.8; }
+        }
+
+        .bat-logo {
+            width: 120px;
+            height: 70px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+            animation: batFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes batFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(-2deg); }
+            75% { transform: translateY(5px) rotate(2deg); }
+        }
+
+        .bat-signal-beam {
+            position: absolute;
+            width: 200px;
+            height: 500px;
+            bottom: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(0deg, rgba(255, 215, 0, 0.15) 0%, transparent 100%);
+            clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+            pointer-events: none;
+            animation: beamFlicker 4s ease-in-out infinite;
+        }
+
+        @keyframes beamFlicker {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .page1-content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .welcome-text {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: var(--bat-yellow);
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 30px rgba(255, 215, 0, 0.3),
+                3px 3px 0 #000;
+            letter-spacing: 3px;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+            margin-bottom: 5px;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.3), 3px 3px 0 #000; }
+            to { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 50px rgba(255, 215, 0, 0.5), 3px 3px 0 #000; }
+        }
+
+        .subtitle {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .classified-stamp {
+            display: inline-block;
+            border: 3px solid var(--bat-red);
+            color: var(--bat-red);
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+            padding: 8px 25px;
+            transform: rotate(-5deg);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: stampSlam 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1s both;
+            position: relative;
+        }
+
+        .classified-stamp::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            transform: rotate(2deg);
+        }
+
+        @keyframes stampSlam {
+            0% { transform: rotate(-5deg) scale(3); opacity: 0; }
+            60% { transform: rotate(-5deg) scale(0.9); }
+            100% { transform: rotate(-5deg) scale(1); opacity: 1; }
+        }
+
+        /* Enter Button */
+        .bat-btn {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--bat-yellow) 0%, var(--bat-yellow-dim) 100%);
+            color: var(--bat-black);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 1.5s both;
+            z-index: 10;
+        }
+
+        .bat-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .bat-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .bat-btn:hover::before {
+            left: 100%;
+        }
+
+        .bat-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* Flying bats animation */
+        .flying-bat {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.15;
+            animation: flyBat linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes flyBat {
+            0% {
+                transform: translateX(-100px) translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.15; }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(-100px) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== PAGE 2: THE DOSSIER ===== */
+        #page2 {
+            background: linear-gradient(180deg, #0d0d1a 0%, #1a1a2e 30%, #16213e 70%, #0d0d1a 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .dossier-header {
+            text-align: center;
+            margin-bottom: 50px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .dossier-title {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            color: var(--bat-yellow);
+            text-shadow: 3px 3px 0 #000, 0 0 15px rgba(255, 215, 0, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .dossier-subtitle {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+            color: var(--bat-red);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            animation: blinkText 2s ease-in-out infinite;
+        }
+
+        @keyframes blinkText {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Comic Speech Bubbles */
+        .bubbles-container {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            max-width: 750px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .speech-bubble {
+            background: linear-gradient(135deg, #1e2a4a 0%, #16213e 50%, #1a1a3e 100%);
+            border: 2px solid var(--bat-yellow);
+            border-radius: 20px;
+            padding: 25px 30px;
+            position: relative;
+            transform: translateX(0);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: default;
+            overflow: hidden;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--bat-yellow), transparent);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 40px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid var(--bat-yellow);
+        }
+
+        .speech-bubble:nth-child(even)::after {
+            left: auto;
+            right: 40px;
+        }
+
+        .speech-bubble.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .speech-bubble:nth-child(odd) {
+            transform: translateX(-50px);
+        }
+
+        .speech-bubble:nth-child(even) {
+            transform: translateX(50px);
+        }
+
+        .speech-bubble:nth-child(odd).visible {
+            transform: translateX(0);
+        }
+
+        .speech-bubble:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .speech-bubble:hover {
+            border-color: var(--bat-accent);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15), inset 0 0 30px rgba(255, 215, 0, 0.03);
+            transform: scale(1.02) !important;
+        }
+
+        .bubble-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .bubble-title {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--bat-yellow);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .bubble-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.7rem;
+            color: var(--bat-yellow);
+            opacity: 0.4;
+            letter-spacing: 2px;
+        }
+
+        .bubble-text {
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            line-height: 1.7;
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+
+        /* POW/BAM decorations */
+        .comic-effect {
+            position: absolute;
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: var(--bat-yellow);
+            opacity: 0.05;
+            transform: rotate(-15deg);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Navigation buttons */
+        .nav-btn {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            padding: 14px 35px;
+            background: transparent;
+            color: var(--bat-yellow);
+            border: 2px solid var(--bat-yellow);
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            background: var(--bat-yellow);
+            color: var(--bat-black);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAGE 3: GOTHAM JUSTICE AGREEMENT ===== */
+        #page3 {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0d0d1a 100%);
+            padding: 40px 20px;
+        }
+
+        .agreement-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .agreement-title {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: var(--bat-yellow);
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 30px;
+        }
+
+        .caution-box {
+            background: linear-gradient(135deg, rgba(255, 68, 68, 0.1) 0%, rgba(255, 68, 68, 0.05) 100%);
+            border: 2px solid var(--bat-red);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 40px;
+            position: relative;
+            animation: cautionPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes cautionPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 68, 68, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(255, 68, 68, 0.4); }
+        }
+
+        .caution-label {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--bat-red);
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .caution-text {
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .caution-text strong {
+            color: var(--bat-yellow);
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1px;
+        }
+
+        /* Thumbprint Scanner */
+        .scanner-container {
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .scanner-ring {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid var(--bat-yellow);
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+        }
+
+        .scanner-ring::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: scannerRotate 4s linear infinite;
+            border-top-color: transparent;
+            border-right-color: transparent;
+        }
+
+        .scanner-ring::after {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            animation: scannerRotate 6s linear infinite reverse;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+        }
+
+        @keyframes scannerRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .scanner-ring:hover {
+            border-color: var(--bat-accent);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .thumbprint-svg {
+            width: 80px;
+            height: 100px;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .scanner-ring:hover .thumbprint-svg {
+            opacity: 1;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        .scan-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            color: var(--bat-yellow);
+            letter-spacing: 3px;
+            margin-top: 20px;
+            animation: blinkText 1.5s ease-in-out infinite;
+        }
+
+        /* Scanning Animation */
+        .scanning .scanner-ring {
+            border-color: var(--bat-accent);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 160px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--bat-yellow), transparent);
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .scanning .scan-line {
+            animation: scanLine 1.5s ease-in-out 3;
+        }
+
+        @keyframes scanLine {
+            0% { top: 20px; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 180px; opacity: 0; }
+        }
+
+        /* Progress dots */
+        .progress-dots {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bat-grey);
+            border: 1px solid var(--bat-yellow);
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.filled {
+            background: var(--bat-yellow);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Terms text */
+        .terms-text {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 30px;
+            font-style: italic;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* ===== PAGE 4: FINAL VERDICT ===== */
+        #page4 {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0d0d1a 100%);
+            padding: 40px 20px;
+        }
+
+        .verdict-container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            max-width: 700px;
+        }
+
+        .verdict-badge {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: badgeDrop 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        @keyframes badgeDrop {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            60% { transform: scale(1.1) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .badge-outer {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--bat-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            position: relative;
+            animation: badgeSpin 20s linear infinite;
+        }
+
+        @keyframes badgeSpin {
+            from { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+            to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+        }
+
+        .badge-outer::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 215, 0, 0.2);
+            animation: rotateSlow 10s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .badge-inner {
+            text-align: center;
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .badge-label {
+            font-family: 'Bangers', cursive;
+            font-size: 1rem;
+            color: var(--bat-yellow);
+            letter-spacing: 2px;
+        }
+
+        .congrats-text {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1.5rem, 4.5vw, 2.8rem);
+            color: var(--bat-yellow);
+            text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255, 215, 0, 0.3);
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .congrats-sub {
+            font-family: 'Comic Neue', cursive;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            color: var(--bat-accent);
+            font-style: italic;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, rgba(255, 215, 0, 0.03) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.7s both;
+        }
+
+        .final-message p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.9;
+            color: var(--text-light);
+        }
+
+        .final-message .highlight {
+            color: var(--bat-yellow);
+            font-weight: 700;
+        }
+
+        /* High Five Animation */
+        .high-five {
+            font-size: 4rem;
+            display: inline-block;
+            animation: highFiveAnim 1s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes highFiveAnim {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-10deg) scale(1.1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+            75% { transform: rotate(-5deg) scale(1.1); }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Certified stamp on page 4 */
+        .certified-stamp {
+            display: inline-block;
+            border: 4px solid var(--bat-yellow);
+            color: var(--bat-yellow);
+            font-family: 'Bangers', cursive;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            padding: 12px 35px;
+            transform: rotate(-3deg);
+            margin: 20px 0;
+            letter-spacing: 3px;
+            animation: stampSlam 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s both;
+            position: relative;
+        }
+
+        .certified-stamp::before {
+            content: '✓';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--bat-yellow);
+            color: var(--bat-black);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Restart button */
+        .restart-btn {
+            font-family: 'Comic Neue', cursive;
+            font-size: 0.85rem;
+            padding: 10px 25px;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--bat-grey);
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            color: var(--bat-yellow);
+            border-color: var(--bat-yellow);
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bat-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-bat {
+            font-size: 3rem;
+            animation: loadingPulse 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .loading-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.7rem;
+            color: var(--bat-yellow);
+            letter-spacing: 5px;
+            animation: blinkText 1s ease-in-out infinite;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 3px;
+            background: var(--bat-grey);
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--bat-yellow);
+            border-radius: 3px;
+            animation: loadingFill 2s ease forwards;
+        }
+
+        @keyframes loadingFill {
+            to { width: 100%; }
+        }
+
+        /* ===== DOODLES ===== */
+        .doodle {
+            position: absolute;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .doodle-star {
+            font-size: 2rem;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.04; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.1; transform: scale(1.2) rotate(20deg); }
+        }
+
+        /* ===== AUDIO TOGGLE ===== */
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: var(--bat-yellow);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* ===== PAGE INDICATOR ===== */
+        .page-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .indicator-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--bat-grey);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: var(--bat-yellow);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            transform: scale(1.3);
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bat-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bat-yellow);
+            border-radius: 3px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .bat-signal-glow {
+                width: 180px;
+                height: 180px;
+            }
+
+            .bat-signal-glow::before {
+                width: 250px;
+                height: 250px;
+            }
+
+            .bat-logo {
+                width: 80px;
+                height: 50px;
+            }
+
+            .speech-bubble {
+                padding: 20px;
+            }
+
+            .scanner-ring {
+                width: 160px;
+                height: 160px;
+            }
+
+            .scanner-ring::before {
+                width: 180px;
+                height: 180px;
+            }
+
+            .scanner-ring::after {
+                width: 200px;
+                height: 200px;
+            }
+
+            .scan-line {
+                width: 120px;
+            }
+
+            .badge-outer {
+                width: 150px;
+                height: 150px;
+            }
+
+            .page-indicator {
+                right: 8px;
+            }
+
+            .sound-toggle {
+                top: 10px;
+                right: 10px;
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bat-signal-glow {
+                width: 150px;
+                height: 150px;
+            }
+
+            .speech-bubble::after {
+                display: none;
+            }
+
+            .caution-box {
+                padding: 18px;
+            }
+        }
+
+        /* ===== TYPING EFFECT ===== */
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--bat-yellow);
+            animation: typing 2s steps(40) forwards, blink 0.7s step-end infinite;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Scan result overlay */
+        .scan-result {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            flex-direction: column;
+        }
+
+        .scan-result.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .scan-success {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #00ff88;
+            letter-spacing: 5px;
+            animation: successPulse 0.5s ease-in-out 3;
+        }
+
+        @keyframes successPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .scan-details {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+            text-align: center;
+            line-height: 2;
+            letter-spacing: 2px;
+        }
+
+        /* Corner decorations */
+        .corner-deco {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-color: rgba(255, 215, 0, 0.1);
+            border-style: solid;
+            z-index: 5;
+        }
+
+        .corner-deco.tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+        .corner-deco.tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+        .corner-deco.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+        .corner-deco.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+        /* Glitch text effect */
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch1 2s infinite;
+            color: #ff0000;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch2 2s infinite;
+            color: #0000ff;
+            z-index: -2;
+        }
+
+        @keyframes glitch1 {
+            0%, 95%, 100% { transform: translate(0); }
+            96% { transform: translate(-2px, 1px); }
+            97% { transform: translate(2px, -1px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 95%, 100% { transform: translate(0); }
+            96% { transform: translate(2px, -1px); }
+            97% { transform: translate(-2px, 1px); }
+        }
+
+        /* Batman silhouette skyline */
+        .skyline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            opacity: 0.05;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-bat">🦇</div>
+        <div class="loading-text">INITIALIZING BAT-PROTOCOL</div>
+        <div class="loading-bar"><div class="loading-fill"></div></div>
+    </div>
+
+    <!-- Comic Dot Overlay -->
+    <div class="comic-overlay"></div>
+
+    <!-- Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Page Indicator -->
+    <div class="page-indicator" id="pageIndicator" style="display:none;">
+        <div class="indicator-dot active" data-page="1"></div>
+        <div class="indicator-dot" data-page="2"></div>
+        <div class="indicator-dot" data-page="3"></div>
+        <div class="indicator-dot" data-page="4"></div>
+    </div>
+
+    <!-- ===================== PAGE 1: BAT-CAVE ENTRANCE ===================== -->
+    <div class="page active" id="page1">
+        <!-- Corner decorations -->
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco tr"></div>
+        <div class="corner-deco bl"></div>
+        <div class="corner-deco br"></div>
+
+        <!-- Cave Background -->
+        <div class="cave-bg" id="caveBg"></div>
+
+        <!-- Bat Signal Beam -->
+        <div class="bat-signal-beam"></div>
+
+        <!-- Flying Bats -->
+        <div id="flyingBats"></div>
+
+        <!-- Bat Signal -->
+        <div class="bat-signal-container">
+            <div class="bat-signal-glow">
+                <svg class="bat-logo" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100 10 C100 10, 80 30, 60 25 C50 22, 40 30, 30 45 C20 60, 10 55, 0 65 C15 70, 30 75, 50 65 C60 60, 75 65, 85 80 C90 88, 95 92, 100 95 C105 92, 110 88, 115 80 C125 65, 140 60, 150 65 C170 75, 185 70, 200 65 C190 55, 180 60, 170 45 C160 30, 150 22, 140 25 C120 30, 100 10, 100 10Z" 
+                          fill="#FFD700"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="page1-content">
+            <h1 class="welcome-text glitch" data-text="Welcome to the Bat-Cave, Prem!">Welcome to the Bat-Cave, Prem!</h1>
+            <p class="subtitle">( Or should I say... <strong style="color: var(--bat-yellow);">Batman</strong>? 🦇 )</p>
+            <div class="classified-stamp">⚠ TOP SECRET — CLASSIFIED ⚠</div>
+            <br><br>
+            <button class="bat-btn" onclick="goToPage(2)">
+                🔐 Enter the Secret Protocol
+            </button>
+        </div>
+
+        <!-- Skyline silhouette -->
+        <svg class="skyline" viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <path d="M0,200 L0,140 L40,140 L40,100 L60,100 L60,80 L80,80 L80,100 L100,100 L100,60 L110,60 L110,40 L120,40 L120,60 L140,60 L140,90 L160,90 L160,120 L200,120 L200,70 L210,70 L210,50 L220,50 L220,70 L240,70 L240,110 L280,110 L280,80 L290,80 L290,60 L300,60 L300,30 L310,30 L310,60 L320,60 L320,80 L340,80 L340,130 L380,130 L380,90 L400,90 L400,50 L410,50 L410,30 L420,30 L420,50 L440,50 L440,100 L480,100 L480,120 L520,120 L520,80 L540,80 L540,60 L560,60 L560,40 L570,40 L570,20 L580,20 L580,40 L590,40 L590,60 L600,60 L600,90 L640,90 L640,110 L680,110 L680,70 L700,70 L700,50 L720,50 L720,80 L760,80 L760,100 L800,100 L800,60 L820,60 L820,40 L830,40 L830,20 L840,20 L840,40 L850,40 L850,60 L870,60 L870,90 L900,90 L900,120 L940,120 L940,80 L960,80 L960,60 L980,60 L980,90 L1020,90 L1020,110 L1060,110 L1060,80 L1080,80 L1080,50 L1090,50 L1090,30 L1100,30 L1100,50 L1120,50 L1120,100 L1160,100 L1160,130 L1200,130 L1200,200 Z" 
+                  fill="white"/>
+        </svg>
+    </div>
+
+    <!-- ===================== PAGE 2: THE DOSSIER ===================== -->
+    <div class="page" id="page2">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco tr"></div>
+        <div class="corner-deco bl"></div>
+        <div class="corner-deco br"></div>
+
+        <!-- Comic effects -->
+        <div class="comic-effect" style="top: 10%; left: 5%; font-size: 4rem; transform: rotate(-20deg);">POW!</div>
+        <div class="comic-effect" style="top: 30%; right: 5%; font-size: 3rem; transform: rotate(15deg);">BAM!</div>
+        <div class="comic-effect" style="bottom: 20%; left: 8%; font-size: 3.5rem; transform: rotate(-10deg);">WHAM!</div>
+        <div class="comic-effect" style="bottom: 10%; right: 10%; font-size: 2.5rem; transform: rotate(8deg);">ZAP!</div>
+
+        <!-- Doodles -->
+        <div class="doodle doodle-star" style="top: 15%; right: 15%;">⭐</div>
+        <div class="doodle doodle-star" style="top: 40%; left: 10%; animation-delay: 1s;">💥</div>
+        <div class="doodle doodle-star" style="bottom: 25%; right: 12%; animation-delay: 2s;">⚡</div>
+        <div class="doodle doodle-star" style="top: 60%; left: 5%; animation-delay: 0.5s;">🦇</div>
+        <div class="doodle doodle-star" style="bottom: 40%; right: 8%; animation-delay: 1.5s;">💣</div>
+
+        <div class="dossier-header">
+            <h2 class="dossier-title">📂 The Friendship Archives</h2>
+            <p class="dossier-subtitle">// Classified Information — Level Omega //</p>
+        </div>
+
+        <div class="bubbles-container" id="bubblesContainer">
+
+            <!-- Bubble 1 -->
+            <div class="speech-bubble" data-delay="0">
+                <span class="bubble-number">FILE #001</span>
+                <span class="bubble-icon">🤝</span>
+                <h3 class="bubble-title">The Stranger Meet</h3>
+                <p class="bubble-text">From being total strangers who never thought we'd be this close, to becoming a team. The universe had its own Bat-plan for us. Nobody saw this coming — not even Alfred! 🦇</p>
+            </div>
+
+            <!-- Bubble 2 -->
+            <div class="speech-bubble" data-delay="100">
+                <span class="bubble-number">FILE #002</span>
+                <span class="bubble-icon">🔐</span>
+                <h3 class="bubble-title">The Vault of Secrets</h3>
+                <p class="bubble-text">Every secret shared and kept under lock and key. Our secrets are more secure than the Bat-Cave's defense systems. Not even Gotham's greatest detectives could crack our vault! 🗝️</p>
+            </div>
+
+            <!-- Bubble 3 -->
+            <div class="speech-bubble" data-delay="200">
+                <span class="bubble-number">FILE #003</span>
+                <span class="bubble-icon">📅</span>
+                <h3 class="bubble-title">The One-Year Warp</h3>
+                <p class="bubble-text">365+ days of non-stop 'chatpati' talks and crazy memories. Time flew faster than the Batmobile on nitro. Every day brought something new — from midnight wisdom to morning chaos! ⚡</p>
+            </div>
+
+            <!-- Bubble 4 -->
+            <div class="speech-bubble" data-delay="300">
+                <span class="bubble-number">FILE #004</span>
+                <span class="bubble-icon">🎭</span>
+                <h3 class="bubble-title">The Resonance</h3>
+                <p class="bubble-text">Relating to each other in almost everything — from the deepest 'Dukh' to the wildest 'Sukh'. We speak the same frequency. Batman found his Robin in the chaos of life! 💫</p>
+            </div>
+
+            <!-- Bubble 5 -->
+            <div class="speech-bubble" data-delay="400">
+                <span class="bubble-number">FILE #005</span>
+                <span class="bubble-icon">🌐</span>
+                <h3 class="bubble-title">The Dark Web Talks</h3>
+                <p class="bubble-text">All those 'illegal' chats and billion-dollar business ideas we planned at 3 AM. If our chat history leaked, we'd need to flee to a planet even Batman doesn't know about! 💰🚀</p>
+            </div>
+        </div>
+
+        <button class="nav-btn" onclick="goToPage(3)">
+            Proceed to Agreement ▸
+        </button>
+    </div>
+
+    <!-- ===================== PAGE 3: GOTHAM JUSTICE AGREEMENT ===================== -->
+    <div class="page" id="page3">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco tr"></div>
+        <div class="corner-deco bl"></div>
+        <div class="corner-deco br"></div>
+
+        <div class="agreement-container">
+            <h2 class="agreement-title">⚖️ The Gotham Justice Agreement</h2>
+
+            <div class="caution-box">
+                <div class="caution-label">
+                    <span>🚨</span> CAUTION <span>🚨</span>
+                </div>
+                <p class="caution-text">
+                    Once you provide your thumbprint, this bond becomes a legally binding 
+                    <strong>"Atoot Sambandh"</strong>. 
+                    No turning back, <strong>Bruce!</strong><br><br>
+                    This agreement is sanctioned by the <strong>Gotham High Court</strong>, 
+                    the <strong>Justice League</strong>, and the <strong>Bro-Code Council</strong>.
+                </p>
+            </div>
+
+            <div class="scanner-container" id="scannerContainer">
+                <div class="scanner-ring" id="scannerRing" onclick="startScan()">
+                    <div class="scan-line" id="scanLine"></div>
+                    <svg class="thumbprint-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Thumbprint pattern -->
+                        <path d="M50 15 C30 15, 15 30, 15 55 C15 80, 30 105, 50 105 C70 105, 85 80, 85 55 C85 30, 70 15, 50 15Z" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.3"/>
+                        <path d="M50 25 C35 25, 22 37, 22 55 C22 73, 35 95, 50 95 C65 95, 78 73, 78 55 C78 37, 65 25, 50 25Z" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.4"/>
+                        <path d="M50 33 C38 33, 28 43, 28 55 C28 67, 38 87, 50 87 C62 87, 72 67, 72 55 C72 43, 62 33, 50 33Z" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.5"/>
+                        <path d="M50 40 C42 40, 35 47, 35 55 C35 63, 42 78, 50 78 C58 78, 65 63, 65 55 C65 47, 58 40, 50 40Z" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M50 47 C45 47, 41 51, 41 55 C41 59, 45 70, 50 70 C55 70, 59 59, 59 55 C59 51, 55 47, 50 47Z" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.7"/>
+                        <path d="M50 53 C48 53, 46 54, 46 56 C46 58, 48 62, 50 62 C52 62, 54 58, 54 56 C54 54, 52 53, 50 53Z" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.9"/>
+                        <!-- Horizontal ridges -->
+                        <line x1="20" y1="45" x2="80" y2="45" stroke="#FFD700" stroke-width="0.5" opacity="0.15"/>
+                        <line x1="22" y1="55" x2="78" y2="55" stroke="#FFD700" stroke-width="0.5" opacity="0.15"/>
+                        <line x1="25" y1="65" x2="75" y2="65" stroke="#FFD700" stroke-width="0.5" opacity="0.15"/>
+                        <line x1="28" y1="75" x2="72" y2="75" stroke="#FFD700" stroke-width="0.5" opacity="0.15"/>
+                        <line x1="32" y1="85" x2="68" y2="85" stroke="#FFD700" stroke-width="0.5" opacity="0.15"/>
+                    </svg>
+                </div>
+                <p class="scan-text" id="scanText">▸ PLACE THUMB TO SCAN ◂</p>
+            </div>
+
+            <div class="progress-dots" id="progressDots">
+                <div class="progress-dot" id="dot1"></div>
+                <div class="progress-dot" id="dot2"></div>
+                <div class="progress-dot" id="dot3"></div>
+                <div class="progress-dot" id="dot4"></div>
+                <div class="progress-dot" id="dot5"></div>
+            </div>
+
+            <p class="terms-text">
+                *By scanning, you agree to an eternal, unbreakable, non-negotiable friendship bond. 
+                No lawyers, no loopholes, no escape pods. Even Batman couldn't get out of this one.
+            </p>
+        </div>
+
+        <button class="nav-btn" onclick="goToPage(2)" style="position: absolute; bottom: 30px; left: 30px; padding: 10px 20px; font-size: 0.7rem;">
+            ◂ Back
+        </button>
+    </div>
+
+    <!-- ===================== PAGE 4: FINAL VERDICT ===================== -->
+    <div class="page" id="page4">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco tr"></div>
+        <div class="corner-deco bl"></div>
+        <div class="corner-deco br"></div>
+
+        <div class="confetti-container" id="confettiContainer"></div>
+
+        <div class="verdict-container">
+            <!-- Badge -->
+            <div class="verdict-badge">
+                <div class="badge-outer">
+                    <div class="badge-inner">
+                        <span class="badge-icon">🦇</span>
+                        <span class="badge-label">CERTIFIED<br>BRO</span>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="congrats-text">CONGRATULATIONS, Babyy Ji...!</h1>
+            <p class="congrats-sub">Identity Verified • Bond Sealed • Protocol Complete</p>
+
+            <div class="final-message">
+                <p>
+                    We are now <span class="highlight">legally and officially</span> bound in a 
+                    <span class="highlight">permanent bond</span>. 
+                    Gotham (and our friendship) is safe now. 🤝🦇
+                </p>
+                <br>
+                <p style="font-size: 0.95rem; opacity: 0.8;">
+                    From strangers to the most <span class="highlight">unbreakable duo</span> — 
+                    this is what legends are made of. 
+                    Batman & Robin got nothing on us! 💪
+                </p>
+            </div>
+
+            <div class="high-five">🤜🤛</div>
+
+            <div class="certified-stamp">
+                🦇 CERTIFIED BRO-CODE • ACTIVE 🦇
+            </div>
+
+            <br>
+
+            <div style="animation: fadeInUp 0.8s ease 1.8s both;">
+                <p style="font-family: 'Orbitron', monospace; font-size: 0.6rem; color: var(--text-muted); letter-spacing: 3px; margin-top: 10px;">
+                    BOND ID: GCPD-BRO-2024-PREM-FOREVER
+                </p>
+                <p style="font-family: 'Orbitron', monospace; font-size: 0.55rem; color: var(--text-muted); letter-spacing: 2px; margin-top: 5px;">
+                    STATUS: PERMANENT • VALIDITY: INFINITE • LEVEL: LEGENDARY
+                </p>
+            </div>
+
+            <button class="restart-btn" onclick="restart()">
+                🔄 Replay the Protocol
+            </button>
+        </div>
+    </div>
+
+    <!-- Scan Result Overlay -->
+    <div class="scan-result" id="scanResult">
+        <div class="scan-success" id="scanSuccessText">✓ IDENTITY VERIFIED</div>
+        <div class="scan-details" id="scanDetails">
+            SUBJECT: PREM (A.K.A. BATMAN)<br>
+            BRO-LEVEL: OVER 9000<br>
+            THREAT LEVEL: ZERO (HE'S FAMILY)<br>
+            STATUS: PERMANENT HOMIE
+        </div>
+    </div>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script>
+        // ===== GLOBAL STATE =====
+        let currentPage = 1;
+        let isScanning = false;
+
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                document.getElementById('pageIndicator').style.display = 'flex';
+                createParticles();
+                createStalactites();
+                createFlyingBats();
+            }, 2500);
+        });
+
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = Math.random() * 8 + 6 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== STALACTITES =====
+        function createStalactites() {
+            const cave = document.getElementById('caveBg');
+            for (let i = 0; i < 15; i++) {
+                const s = document.createElement('div');
+                s.classList.add('stalactite');
+                s.style.left = (i * 7 + Math.random() * 3) + '%';
+                s.style.width = Math.random() * 30 + 10 + 'px';
+                s.style.height = Math.random() * 80 + 30 + 'px';
+                s.style.opacity = Math.random() * 0.3 + 0.1;
+                cave.appendChild(s);
+            }
+        }
+
+        // ===== FLYING BATS =====
+        function createFlyingBats() {
+            const container = document.getElementById('flyingBats');
+            function spawnBat() {
+                const bat = document.createElement('div');
+                bat.classList.add('flying-bat');
+                bat.textContent = '🦇';
+                bat.style.top = Math.random() * 60 + 10 + '%';
+                bat.style.fontSize = Math.random() * 15 + 12 + 'px';
+                bat.style.animationDuration = Math.random() * 6 + 5 + 's';
+                container.appendChild(bat);
+                bat.addEventListener('animationend', () => bat.remove());
+            }
+            setInterval(spawnBat, 3000);
+            spawnBat();
+        }
+
+        // ===== PAGE NAVIGATION =====
+        function goToPage(pageNum) {
+            if (pageNum === currentPage) return;
+
+            // Hide current page
+            const current = document.getElementById('page' + currentPage);
+            current.classList.remove('active');
+            current.style.display = 'none';
+
+            // Show new page
+            currentPage = pageNum;
+            const next = document.getElementById('page' + pageNum);
+            next.style.display = 'flex';
+            // Force reflow
+            void next.offsetWidth;
+            next.classList.add('active');
+
+            // Update indicators
+            document.querySelectorAll('.indicator-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i + 1 === pageNum);
+            });
+
+            // Trigger animations for specific pages
+            if (pageNum === 2) {
+                animateBubbles();
+            }
+
+            if (pageNum === 4) {
+                launchConfetti();
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Indicator dot clicks
+        document.querySelectorAll('.indicator-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                const page = parseInt(dot.dataset.page);
+                if (page <= currentPage || page === currentPage + 1) {
+                    goToPage(page);
+                }
+            });
+        });
+
+        // ===== BUBBLE ANIMATIONS =====
+        function animateBubbles() {
+            const bubbles = document.querySelectorAll('.speech-bubble');
+            bubbles.forEach((bubble, index) => {
+                setTimeout(() => {
+                    bubble.classList.add('visible');
+                }, 200 + index * 250);
+            });
+        }
+
+        // ===== THUMB SCANNER =====
+        function startScan() {
+            if (isScanning) return;
+            isScanning = true;
+
+            const container = document.getElementById('scannerContainer');
+            const scanText = document.getElementById('scanText');
+            const ring = document.getElementById('scannerRing');
+
+            container.classList.add('scanning');
+            scanText.textContent = '⟳ SCANNING BIOMETRICS...';
+            scanText.style.color = '#ffeb3b';
+            ring.style.pointerEvents = 'none';
+
+            // Animate progress dots
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, i) => {
+                setTimeout(() => {
+                    dot.classList.add('filled');
+                }, 800 + i * 700);
+            });
+
+            // Scanning phases
+            setTimeout(() => {
+                scanText.textContent = '⟳ ANALYZING FINGERPRINT...';
+            }, 1500);
+
+            setTimeout(() => {
+                scanText.textContent = '⟳ VERIFYING BRO-LEVEL...';
+            }, 3000);
+
+            setTimeout(() => {
+                scanText.textContent = '⟳ CROSS-REFERENCING BAT-DATABASE...';
+            }, 4000);
+
+            // Show result overlay
+            setTimeout(() => {
+                container.classList.remove('scanning');
+                scanText.textContent = '✓ SCAN COMPLETE';
+                scanText.style.color = '#00ff88';
+
+                const result = document.getElementById('scanResult');
+                result.classList.add('active');
+
+                // Vibrate if available
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+                // Auto navigate to page 4
+                setTimeout(() => {
+                    result.classList.remove('active');
+                    goToPage(4);
+                    isScanning = false;
+                }, 3000);
+            }, 5000);
+        }
+
+        // ===== CONFETTI =====
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+
+            const colors = ['#FFD700', '#ffeb3b', '#FFA500', '#ffffff', '#1e90ff', '#ff4444', '#00ff88'];
+            const shapes = ['■', '●', '▲', '★', '🦇', '◆'];
+
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.fontSize = Math.random() * 12 + 6 + 'px';
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    container.appendChild(confetti);
+
+                    confetti.addEventListener('animationend', () => confetti.remove());
+                }, i * 40);
+            }
+
+            // Second wave
+            setTimeout(() => {
+                for (let i = 0; i < 40; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.classList.add('confetti');
+                        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.fontSize = Math.random() * 10 + 5 + 'px';
+                        confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                        container.appendChild(confetti);
+                        confetti.addEventListener('animationend', () => confetti.remove());
+                    }, i * 60);
+                }
+            }, 2000);
+        }
+
+        // ===== RESTART =====
+        function restart() {
+            // Reset scanner
+            isScanning = false;
+            const container = document.getElementById('scannerContainer');
+            container.classList.remove('scanning');
+            document.getElementById('scanText').textContent = '▸ PLACE THUMB TO SCAN ◂';
+            document.getElementById('scanText').style.color = '';
+            document.getElementById('scannerRing').style.pointerEvents = '';
+            document.querySelectorAll('.progress-dot').forEach(d => d.classList.remove('filled'));
+            document.querySelectorAll('.speech-bubble').forEach(b => b.classList.remove('visible'));
+
+            goToPage(1);
+        }
+
+        // ===== EASTER EGG: Konami-style =====
+        let konamiSequence = [];
+        const konamiCode = ['b', 'a', 't'];
+
+        document.addEventListener('keydown', (e) => {
+            konamiSequence.push(e.key.toLowerCase());
+            if (konamiSequence.length > 3) konamiSequence.shift();
+
+            if (konamiSequence.join('') === konamiCode.join('')) {
+                document.body.style.transition = 'filter 0.5s ease';
+                document.body.style.filter = 'hue-rotate(180deg)';
+                setTimeout(() => {
+                    document.body.style.filter = 'none';
+                }, 2000);
+                konamiSequence = [];
+            }
+        });
+
+        // ===== CURSOR TRAIL =====
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.style.position = 'fixed';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            trail.style.width = '4px';
+            trail.style.height = '4px';
+            trail.style.background = 'var(--bat-yellow)';
+            trail.style.borderRadius = '50%';
+            trail.style.pointerEvents = 'none';
+            trail.style.zIndex = '9998';
+            trail.style.opacity = '0.6';
+            trail.style.transition = 'all 0.5s ease';
+            document.body.appendChild(trail);
+
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                trail.style.transform = 'scale(0)';
+            }, 100);
+
+            setTimeout(() => trail.remove(), 600);
+        });
+    </script>
+</body>
+</html>
